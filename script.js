@@ -52,6 +52,8 @@ function init(){
  safe(initThree);
  safe(initSharedWorld);
  safe(initMarquee);
+ safe(initOrbitCarousel);
+ safe(initTestimonialLoop);
  safe(initTilt);
 }
 
@@ -123,6 +125,27 @@ function initMarquee(){
  const sequence=names.concat(names);
  bar.innerHTML='<div class="et-marquee-track">'+sequence.map(n=>'<span>✦ '+n+'</span>').join("")+"</div>";
  anchor.insertAdjacentElement("afterend",bar);
+}
+
+
+function initOrbitCarousel(){
+ const source=document.querySelector(".portfolio .cards.three")||document.querySelector("body[data-page='services'] .cards.two");
+ if(!source||document.querySelector(".et-orbit-wrap"))return;
+ const originals=[...source.children].slice(0,6);if(originals.length<3)return;
+ const wrap=document.createElement("div");wrap.className="et-orbit-wrap";wrap.setAttribute("aria-label","Auto-rotating 3D project and services carousel");
+ const ring=document.createElement("div");ring.className="et-orbit";
+ originals.forEach((node,i)=>{const card=document.createElement("article");card.className="et-orbit-card";const heading=node.querySelector("h2,h3");const para=node.querySelector("p");const label=node.querySelector("small");card.innerHTML=(label?'<small>'+label.textContent+'</small>':"")+'<h3></h3><p></p>';card.querySelector("h3").textContent=heading?heading.textContent:"Explore our work";card.querySelector("p").textContent=para?para.textContent:"Creative digital solutions for growing brands.";card.style.setProperty("--angle",(360/originals.length*i)+"deg");ring.appendChild(card);});
+ wrap.appendChild(ring);const hint=document.createElement("p");hint.className="et-orbit-hint";hint.textContent="Swipe or drag to explore · Rotation pauses while you interact";wrap.appendChild(hint);source.insertAdjacentElement("afterend",wrap);
+ let down=false,last=0,rotation=0;
+ const pause=()=>wrap.classList.add("is-paused"),resume=()=>wrap.classList.remove("is-paused");
+ wrap.addEventListener("pointerdown",e=>{down=true;last=e.clientX;pause();wrap.setPointerCapture(e.pointerId);});
+ wrap.addEventListener("pointermove",e=>{if(!down)return;rotation+=(e.clientX-last)*.45;last=e.clientX;ring.style.transform="translate(-50%,-50%) rotateY("+rotation+"deg)";});
+ const end=()=>{down=false;window.setTimeout(resume,900);};wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);wrap.addEventListener("pointerleave",()=>{if(down)end();});
+}
+function initTestimonialLoop(){
+ const cards=[...document.querySelectorAll("blockquote.card")];if(cards.length<2)return;
+ const track=cards[0].parentElement;if(!track||track.dataset.looped)return;
+ track.dataset.looped="1";track.classList.add("et-testimonials");cards.forEach(card=>track.appendChild(card.cloneNode(true)));
 }
 
 function initTilt(){
