@@ -79,7 +79,7 @@ function init(){
 function initChristmasSnow(){
  if(document.getElementById("et-christmas-snow"))return;
  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const canvas=document.createElement("canvas");canvas.id="et-christmas-snow";canvas.setAttribute("aria-hidden","true");document.body.appendChild(canvas);
+ const canvas=document.createElement("canvas");canvas.id="et-christmas-snow";canvas.setAttribute("aria-hidden","true");Object.assign(canvas.style,{position:"fixed",top:"0",left:"0",right:"0",bottom:"0",width:"100vw",height:"100vh",zIndex:"9999",pointerEvents:"none",display:"block"});document.body.insertBefore(canvas,document.body.firstChild);
  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx){canvas.remove();return;}
  const flakes=[];let width=0,height=0,dpr=1,raf=0,last=0,wind=0,windTarget=0;
  const mobile=()=>window.innerWidth<650,count=()=>mobile()?58:118,rand=(a,b)=>Math.random()*(b-a)+a;
