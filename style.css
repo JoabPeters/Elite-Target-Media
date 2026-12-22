@@ -70,8 +70,7 @@ body>*:not(#et-world-canvas){position:relative;z-index:1}
 .et-orbit-card h3{font:700 16px Poppins;color:var(--et-deep);margin:0 0 8px}.et-orbit-card p{font-size:12px;color:#625b70;margin:0}
 .et-orbit-hint{text-align:center;color:#756a87;font-size:10px;margin-top:8px}
 @keyframes etOrbitTurn{from{transform:translate(-50%,-50%) rotateY(0)}to{transform:translate(-50%,-50%) rotateY(360deg)}}
-.et-testimonials{overflow:hidden}.et-testimonials .cards{display:flex;width:max-content;animation:etTestimonialLoop 38s linear infinite}.et-testimonials .card{width:min(300px,78vw);flex:0 0 auto}
-.et-testimonials:hover .cards{animation-play-state:paused}
+.et-testimonials{display:flex;flex-wrap:nowrap;overflow:hidden;width:100%;gap:18px}.et-testimonials .card{width:min(300px,78vw);flex:0 0 auto;animation:etTestimonialLoop 38s linear infinite}.et-testimonials:hover .card{animation-play-state:paused}
 @keyframes etTestimonialLoop{to{transform:translateX(-50%)}}
 @media(max-width:600px){.et-orbit-wrap{min-height:280px}.et-orbit-card{width:180px;min-height:205px;padding:16px;transform:rotateY(var(--angle)) translateZ(205px)}.et-orbit{width:180px;height:205px}.et-orbit-hint{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.et-orbit,.et-testimonials .cards{animation:none!important}.et-orbit-wrap{overflow-x:auto}.et-orbit{position:relative;left:auto;top:auto;transform:none;display:flex;gap:12px;width:max-content}.et-orbit-card{position:relative;transform:none;backface-visibility:visible}}
+@media(prefers-reduced-motion:reduce){.et-orbit,.et-testimonials .card{animation:none!important}.et-orbit-wrap{overflow-x:auto}.et-orbit{position:relative;left:auto;top:auto;transform:none;display:flex;gap:12px;width:max-content}.et-orbit-card{position:relative;transform:none;backface-visibility:visible}}
