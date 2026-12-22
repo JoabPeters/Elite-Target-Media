@@ -357,3 +357,14 @@ body>#footer{margin-top:auto}
 .contact-socials .social-x:hover{background:#111}
 .contact-socials .social-pinterest:hover{background:#bd081c}
 @media(prefers-reduced-motion:reduce){.contact-socials a.social-icon{transition:none}}
+
+/* Clean, consistent SVG icons for contact details */
+.contact-line{display:flex;align-items:center;gap:13px;margin:20px 0;color:var(--ink)}
+.contact-line .contact-info-icon{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;color:var(--p);background:#f1e8ff;border-radius:9px}
+.contact-line .contact-info-icon svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-line .contact-info-icon.whatsapp-icon{color:#168c54;background:#e7f8ef}
+.contact-line .contact-info-icon.whatsapp-icon svg{width:18px;height:18px}
+.contact-line>span:last-child{color:var(--ink)}
+.contact-line small,.contact-line b{display:block}
+.contact-line small{font-size:9px;letter-spacing:.06em;color:#999}
+.contact-line b{font-size:12px;font-weight:700}
