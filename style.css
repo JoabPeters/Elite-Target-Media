@@ -159,3 +159,13 @@ body{overflow-x:clip}
 .service-card .service-icon{font-size:34px}
 .et-brand-logo-backdrop{mix-blend-mode:multiply}
 @media(prefers-reduced-motion:reduce){.service-card:hover .service-book{transform:none}}
+
+/* Keep short pages full-height so the fixed 3D layer never appears beneath the footer. */
+html,body{min-height:100%;background:#151323}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body>#header,body>main,body>#footer{flex-shrink:0}
+body>main{flex:1 0 auto}
+body>#footer{margin-top:auto}
+#et-world-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.et-world-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 15% 25%,#a259f522,transparent 25%),radial-gradient(circle at 80% 70%,#4b1f9420,transparent 28%)}
+body>*:not(#et-world-canvas):not(.et-world-fallback){position:relative;z-index:1}
