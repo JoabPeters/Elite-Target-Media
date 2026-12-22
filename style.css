@@ -261,3 +261,64 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
  .brand img,.et-letter,.stat-grid>div:before{animation:none!important}
  .site-header{transition:none}
 }
+
+/* === Requested refinements: layered 3D brand logo, clean page end, aligned stats === */
+.site-header{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(14px);box-shadow:0 2px 12px rgba(26,26,46,.04);transition:box-shadow .25s ease,background .25s ease}
+.site-header.is-scrolled{background:rgba(255,255,255,.98)!important;box-shadow:0 8px 26px rgba(26,26,46,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand>span:last-child{min-width:0}
+.brand b{display:block;line-height:1.25;white-space:nowrap}
+.brand small{display:block;line-height:1.35}
+.et-3d-logo{--tilt-x:-7deg;--tilt-y:0deg;position:relative;display:inline-grid;place-items:center;flex:0 0 54px;width:54px;height:54px;perspective:520px;transform-style:preserve-3d;isolation:isolate;vertical-align:middle;filter:drop-shadow(0 3px 6px #4b1f9430);touch-action:pan-y}
+.et-nav-logo{width:54px;height:54px;flex-basis:54px}
+.et-footer-logo{width:66px;height:66px;flex-basis:66px}
+.et-logo-glow{position:absolute;inset:9%;z-index:-1;border-radius:50%;background:#a259f5;filter:blur(13px);opacity:.42;transform:translateZ(-8px);pointer-events:none}
+.et-logo-stack{position:absolute;inset:0;display:block;transform-style:preserve-3d;animation:etLogoSpin3d 9s linear infinite;will-change:transform}
+.et-3d-logo.is-interacting .et-logo-stack{animation-play-state:paused;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
+.et-logo-layer{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:contain;display:block;transform:translateZ(calc(var(--layer)*1px));filter:brightness(var(--shade)) saturate(1.08);backface-visibility:visible;pointer-events:none}
+.et-logo-layer.et-logo-front{filter:drop-shadow(0 0 3px #a259f577)}
+.et-logo-stack:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(112deg,transparent 28%,#ffffffb8 47%,transparent 62%);mix-blend-mode:screen;transform:translateX(-150%);animation:etLogoShine 5.5s ease-in-out infinite}
+.et-logo-fallback{display:none;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#6d35bd,#32116e);color:white;font:800 16px Poppins,sans-serif;box-shadow:0 0 18px #a259f577}
+.et-3d-logo.logo-failed .et-logo-stack{display:none}
+.et-3d-logo.logo-failed .et-logo-fallback{display:grid}
+@keyframes etLogoSpin3d{from{transform:rotateX(-7deg) rotateY(0)}to{transform:rotateX(-7deg) rotateY(360deg)}}
+@keyframes etLogoShine{0%,58%{transform:translateX(-150%)}82%,100%{transform:translateX(150%)}}
+.footer-brand .et-3d-logo{margin-right:2px}
+.site-footer{padding-bottom:90px!important}
+.footer-bottom{flex-wrap:wrap;gap:12px}
+.whatsapp,.top{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;right:16px!important}
+.whatsapp{bottom:16px!important}
+.top{bottom:76px!important}
+.stats{padding:48px 0 40px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:18px;text-align:center}
+.stat-grid>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;padding:22px 10px 18px;isolation:isolate}
+.stat-grid>div:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:94px;height:94px;border:2px solid #a259f577;border-radius:50%;transform:translate(-50%,-50%);animation:etStatRing 16s linear infinite}
+.stat-grid .counter{display:block;font:800 clamp(30px,4vw,42px)/1.1 Poppins,sans-serif;color:#c49aff}
+.stat-grid span{display:block;text-align:center;font-size:12px;line-height:1.4;color:#c2bdcf}
+.stats-note{display:none!important}
+#et-world-canvas,.et-world-fallback{display:none!important}
+html,body{max-width:100%;overflow-x:clip}
+body{min-height:100vh;min-height:100svh}
+body>#footer{margin-top:auto}
+@media(max-width:768px){
+ .et-nav-logo{width:50px;height:50px;flex-basis:50px}
+ .et-footer-logo{width:62px;height:62px;flex-basis:62px}
+ .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .stat-grid>div:before{width:82px;height:82px}
+}
+@media(max-width:390px){
+ .brand{gap:8px}
+ .et-nav-logo{width:48px;height:48px;flex-basis:48px}
+ .brand b{font-size:11px}
+ .brand small{font-size:7px;letter-spacing:.1em}
+ .stat-grid{gap:2px}
+ .stat-grid>div{padding:18px 3px}
+ .stat-grid>div:before{width:68px;height:68px}
+ .stat-grid .counter{font-size:27px}
+ .stat-grid span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .et-logo-stack,.et-logo-stack:after,.stat-grid>div:before{animation:none!important}
+ .et-logo-stack{transform:rotateX(-7deg) rotateY(-18deg)!important}
+ .site-header{transition:none}
+}
