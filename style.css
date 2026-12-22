@@ -61,3 +61,17 @@ body>*:not(#et-world-canvas){position:relative;z-index:1}
 @keyframes etFallbackSpin{to{transform:rotate(360deg) scale(1.08)}}
 @media(max-width:700px){#et-world-canvas{opacity:.42}.et-marquee-track{animation-duration:42s}.card,.service-card,.detail,.step{animation-duration:10s}.site-footer:before{width:170px;height:170px}}
 @media(prefers-reduced-motion:reduce){#et-world-canvas{display:none}.et-world-fallback:before,.et-world-fallback:after,.site-footer:before,.card,.service-card,.detail,.step,.brand img,.btn,.et-marquee-track,.cta:after{animation:none!important;transition:none!important}}
+
+/* Interactive 3D showcase carousel and looping testimonial track */
+.et-orbit-wrap{position:relative;margin:34px auto 10px;max-width:920px;min-height:330px;perspective:1000px;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at center,#a259f51b,transparent 68%);touch-action:pan-y}
+.et-orbit{position:absolute;left:50%;top:50%;width:220px;height:250px;transform-style:preserve-3d;transform:translate(-50%,-50%);animation:etOrbitTurn 32s linear infinite}
+.et-orbit-wrap.is-paused .et-orbit{animation-play-state:paused}
+.et-orbit-card{position:absolute;left:0;top:0;width:220px;min-height:230px;padding:22px;border-radius:18px;background:rgba(255,255,255,.94);border:1px solid #a259f566;box-shadow:0 18px 40px #1a1a2e22;backface-visibility:hidden;transform:rotateY(var(--angle)) translateZ(270px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.et-orbit-card h3{font:700 16px Poppins;color:var(--et-deep);margin:0 0 8px}.et-orbit-card p{font-size:12px;color:#625b70;margin:0}
+.et-orbit-hint{text-align:center;color:#756a87;font-size:10px;margin-top:8px}
+@keyframes etOrbitTurn{from{transform:translate(-50%,-50%) rotateY(0)}to{transform:translate(-50%,-50%) rotateY(360deg)}}
+.et-testimonials{overflow:hidden}.et-testimonials .cards{display:flex;width:max-content;animation:etTestimonialLoop 38s linear infinite}.et-testimonials .card{width:min(300px,78vw);flex:0 0 auto}
+.et-testimonials:hover .cards{animation-play-state:paused}
+@keyframes etTestimonialLoop{to{transform:translateX(-50%)}}
+@media(max-width:600px){.et-orbit-wrap{min-height:280px}.et-orbit-card{width:180px;min-height:205px;padding:16px;transform:rotateY(var(--angle)) translateZ(205px)}.et-orbit{width:180px;height:205px}.et-orbit-hint{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.et-orbit,.et-testimonials .cards{animation:none!important}.et-orbit-wrap{overflow-x:auto}.et-orbit{position:relative;left:auto;top:auto;transform:none;display:flex;gap:12px;width:max-content}.et-orbit-card{position:relative;transform:none;backface-visibility:visible}}
