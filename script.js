@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const WHATSAPP_NUMBER="2348062315437"; // Replace with your verified international WhatsApp number if it changes.
-const LOGO="assets/elite-target-company-logo.svg";
+const LOGO="assets/elite-target-mark.svg";
 const pages=[["Home","index.html","home"],["Services","services.html","services"],["Website Design","website-design.html","website"],["Portfolio","portfolio.html","portfolio"],["About","about.html","about"],["Contact","contact.html","contact"]];
 const safe=(fn)=>{try{return fn()}catch(err){console.error("Elite Target Media:",err);return null}};
 function init(){
