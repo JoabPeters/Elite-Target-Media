@@ -325,3 +325,7 @@ body>#footer{margin-top:auto}
 
 /* Preserve the depth layers against legacy generic logo-image animation rules. */
 .brand .et-logo-layer{transform:translateZ(calc(var(--layer)*1px));animation:none!important}
+
+/* Keep the centered stat rings centered throughout their rotation. */
+.stat-grid>div:before{animation:etStatRingCentered 16s linear infinite}
+@keyframes etStatRingCentered{to{transform:translate(-50%,-50%) rotate(360deg)}}
