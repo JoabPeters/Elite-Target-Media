@@ -78,15 +78,15 @@ function initSharedWorld(){
   const glow=new THREE.PointLight(0xa259f5,2.2,35);glow.position.set(3,4,7);scene.add(glow);
   world=new THREE.Group();scene.add(world);
   const mat=(color,opacity=.55)=>new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.32,transparent:true,opacity,emissive:color,emissiveIntensity:.22});
-  const ringMat=mat(0xa259f5,.65),pale=mat(0xd9baff,.48),cubeMat=mat(0x7c43c7,.36),sphereMat=mat(0xb98aff,.35);
-  const ring=new THREE.Group();world.add(ring);
-  [3.1,2.45,1.8].forEach((r,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.045+i*.012,8,72),i===1?pale:ringMat);m.rotation.x=.35+i*.35;m.userData.spin=(i%2?-.0018:.0014);ring.add(m);});
-  const core=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),mat(0xa259f5,.7));ring.add(core);
+  const pale=mat(0xd9baff,.48),cubeMat=mat(0x7c43c7,.36),sphereMat=mat(0xb98aff,.35);
+  const logoMaterial=new THREE.MeshBasicMaterial({transparent:true,opacity:.23,depthWrite:false});
+  const logoPlane=new THREE.Mesh(new THREE.PlaneGeometry(7.8,8.05),logoMaterial);logoPlane.position.set(0,0,-3.2);world.add(logoPlane);
+  try{new THREE.TextureLoader().load("assets/elite-target-company-logo.svg",texture=>{texture.colorSpace=THREE.SRGBColorSpace;logoMaterial.map=texture;logoMaterial.needsUpdate=true;},undefined,()=>{logoPlane.visible=false;});}catch(_){logoPlane.visible=false;}
   const items=[];const count=small?12:26;
   for(let i=0;i<count;i++){
    const kind=i%3;let geo;
    if(kind===0)geo=new THREE.SphereGeometry(.12+(i%4)*.035,10,8);
-   else if(kind===1)geo=new THREE.TorusGeometry(.16+(i%3)*.04,.025,6,18);
+   else if(kind===1)geo=new THREE.IcosahedronGeometry(.15+(i%3)*.035,0);
    else geo=new THREE.BoxGeometry(.2,.2,.2);
    const mesh=new THREE.Mesh(geo,kind===0?sphereMat:kind===1?pale:cubeMat);
    const a=i*2.399,rad=4.2+(i%5)*.65;
@@ -104,7 +104,7 @@ function initSharedWorld(){
   if("DeviceOrientationEvent"in window)window.addEventListener("deviceorientation",e=>{if(e.gamma!=null)tiltY=Math.max(-.25,Math.min(.25,e.gamma/180));if(e.beta!=null)tiltX=Math.max(-.2,Math.min(.2,(e.beta-45)/300));},{passive:true});
   const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;};
   const draw=()=>{if(!active||document.hidden)return;const t=performance.now();
-   ring.rotation.z+=.0012;ring.rotation.y+=.0006;
+   logoPlane.rotation.y+=.0007;logoPlane.rotation.z=Math.sin(t*.0002)*.025;
    items.forEach(m=>{m.rotation.x+=m.userData.speed;m.rotation.y+=m.userData.speed*.7;m.position.y=m.userData.baseY+Math.sin(t*.00035+m.userData.phase)*.22;});
    particle.rotation.y+=.00018;
    world.rotation.x+=(tiltX+py*.16-world.rotation.x)*.018;
