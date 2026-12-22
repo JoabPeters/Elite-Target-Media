@@ -64,6 +64,7 @@ function init(){
   const cf=document.getElementById("contact-form");
   if(cf)cf.addEventListener("submit",e=>{e.preventDefault();if(!cf.reportValidity())return;const d=values(cf),msg=["CONTACT MESSAGE — ELITE TARGET MEDIA","Name: "+d.name,"Email: "+d.email,"Subject: "+(d.subject||"General enquiry"),"Message: "+d.message].join("\n");const link=document.getElementById("contact-link"),success=document.getElementById("contact-success");if(link)link.href=waLink(msg);if(success)success.classList.remove("hidden");});
  });
+ safe(initChristmasSnow);
  safe(initHeroLetters);
  // Global polygon/particle background disabled; it caused the unwanted bottom layer.
  safe(initMarquee);
@@ -72,6 +73,21 @@ function init(){
  safe(initTilt);
  safe(initCursorGlow);
  safe(initHeroScroll);
+}
+
+
+function initChristmasSnow(){
+ if(document.getElementById("et-christmas-snow"))return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const canvas=document.createElement("canvas");canvas.id="et-christmas-snow";canvas.setAttribute("aria-hidden","true");document.body.appendChild(canvas);
+ const ctx=canvas.getContext("2d",{alpha:true});if(!ctx){canvas.remove();return;}
+ const flakes=[];let width=0,height=0,dpr=1,raf=0,last=0,wind=0,windTarget=0;
+ const mobile=()=>window.innerWidth<650,count=()=>mobile()?42:88,rand=(a,b)=>Math.random()*(b-a)+a;
+ function makeFlake(initial){const radius=rand(1.1,3.6);return{x:rand(0,width||window.innerWidth),y:initial?rand(-height,height):rand(-45,-8),r:radius,speed:rand(.55,1.65)*(radius/2.1),drift:rand(-.42,.42),phase:rand(0,Math.PI*2),spin:rand(-.012,.012),angle:rand(0,Math.PI*2),alpha:rand(.42,.9)};}
+ function resize(){width=window.innerWidth;height=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);const wanted=count();while(flakes.length<wanted)flakes.push(makeFlake(true));if(flakes.length>wanted)flakes.length=wanted;}
+ function draw(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.strokeStyle="rgba(255,255,255,"+f.alpha+")";ctx.lineWidth=Math.max(.65,f.r*.22);ctx.lineCap="round";ctx.shadowColor="rgba(210,230,255,.75)";ctx.shadowBlur=f.r*2.1;for(let arm=0;arm<6;arm++){ctx.save();ctx.rotate(arm*Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,f.r*2.25);ctx.stroke();for(const point of [.58,.82]){const y=f.r*2.25*point,branch=f.r*.72;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(-branch,y-branch*.62);ctx.moveTo(0,y);ctx.lineTo(branch,y-branch*.62);ctx.stroke();}ctx.restore();}ctx.beginPath();ctx.arc(0,0,Math.max(.45,f.r*.2),0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.95)";ctx.fill();ctx.restore();}
+ function frame(now){if(document.hidden){raf=0;return;}const dt=Math.min(2,(now-last)/16.67||1);last=now;wind+=(windTarget-wind)*.0025;if(Math.random()<.006)windTarget=rand(-.65,.65);ctx.clearRect(0,0,width,height);for(const f of flakes){f.phase+=.012*dt;f.x+=(f.drift+wind+Math.sin(f.phase)*.22)*dt;f.y+=f.speed*dt;f.angle+=f.spin*dt;if(f.y>height+12||f.x<-30||f.x>width+30){Object.assign(f,makeFlake(false));if(f.x<-30)f.x=width+10;if(f.x>width+30)f.x=-10;}draw(f);}raf=requestAnimationFrame(frame);}
+ resize();window.addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;}else if(!raf){last=performance.now();raf=requestAnimationFrame(frame);}});raf=requestAnimationFrame(frame);
 }
 
 function initSharedWorld(){
