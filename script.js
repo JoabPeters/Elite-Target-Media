@@ -207,7 +207,8 @@ function initHeroLetters(){
   canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mouseX=(e.clientX-r.left)/r.width-.5;mouseY=(e.clientY-r.top)/r.height-.5;},{passive:true});
   window.addEventListener("scroll",()=>{scroll=window.scrollY||0;},{passive:true});
   if("DeviceOrientationEvent"in window)window.addEventListener("deviceorientation",e=>{if(e.gamma!=null)mouseX=Math.max(-.4,Math.min(.4,e.gamma/100));if(e.beta!=null)mouseY=Math.max(-.3,Math.min(.3,(e.beta-45)/130));},{passive:true});
-  let impactStart=performance.now(),tapTime=-10000;\n  canvas.addEventListener("pointerdown",()=>{tapTime=performance.now();},{passive:true});
+  let impactStart=performance.now(),tapTime=-10000;
+  canvas.addEventListener("pointerdown",()=>{tapTime=performance.now();},{passive:true});
   const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:0});io.observe(canvas);
   const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;};
   const draw=now=>{if(!visible||document.hidden)return;const t=(now-impactStart)/1000;group.rotation.y=t*(Math.PI*2/14);group.position.y=Math.sin(t*.8)*.09;const tapAge=(now-tapTime)/1000;const bounce=tapAge>=0&&tapAge<.9?Math.sin(tapAge*Math.PI/.9)*.12:0;group.scale.setScalar(1+bounce);letterE.rotation.y+=(mouseX*.15+Math.sin(t*.45)*.035-letterE.rotation.y)*.035;letterT.rotation.y+=(mouseX*.18+Math.sin(t*.5+1)*.04-letterT.rotation.y)*.035;letterE.position.y=Math.sin(t*.9)*.045;letterT.position.y=Math.sin(t*.9+1)*.06;group.rotation.x+=(mouseY*.12+Math.sin(scroll*.0008)*.12-group.rotation.x)*.025;group.rotation.z+=(mouseX*.10-group.rotation.z)*.025;camera.position.x+=(4.8+mouseX*1.2-camera.position.x)*.025;camera.position.y+=(-3+mouseY*.8-camera.position.y)*.025;camera.lookAt(0,.3,0);
