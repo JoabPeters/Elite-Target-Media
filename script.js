@@ -15,6 +15,7 @@ function init(){
   if(foot)foot.innerHTML='<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html"><img src="'+LOGO+'" alt="Elite Target Media logo"><span><b style="color:white">ELITE TARGET MEDIA</b><small style="color:#c9a6ff">TARGET. CONVERT. GROW.</small></span></a><p>We help brands target the right audience, convert attention into action and grow with purpose through media and digital marketing.</p><div class="footer-social"><a href="#" aria-label="Instagram placeholder">ig</a><a href="#" aria-label="Facebook placeholder">f</a><a href="#" aria-label="LinkedIn placeholder">in</a></div></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About us</a><a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a><a href="booking.html">Book a project</a></div></div><div><h4>OUR SERVICES</h4><div class="footer-links"><a href="website-design.html">Website Design</a><a href="services.html#advertising">Social Media Ads</a><a href="services.html#video">Video Production</a><a href="services.html#brand">Brand Promotion</a><a href="services.html#campaigns">Media Campaigns</a><a href="services.html#paid-advertising">Paid Advertising</a><a href="services.html#seo">SEO</a><a href="services.html#google-business-profile">Google Business Profile</a></div></div><div><h4>CONTACT</h4><div class="footer-links"><span>+234 806 231 5437</span><span>hello@elitetargetmedia.com</span><span>Your city, Nigeria</span><a href="contact.html">Contact details ↗</a></div></div></div><div class="footer-bottom"><span>© 2026 Elite Target Media. All rights reserved.</span><span>Built with purpose. Designed for growth.</span></div></div></footer>';
  });
  safe(()=>{
+  const header=document.querySelector(".site-header");const updateHeader=()=>{if(header)header.classList.toggle("is-scrolled",window.scrollY>8)};updateHeader();window.addEventListener("scroll",updateHeader,{passive:true});
   const toggle=document.querySelector(".nav-toggle"),nav=document.querySelector(".nav-links");
   if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.textContent="☰";toggle.setAttribute("aria-expanded","false")}));}
  });
@@ -180,7 +181,7 @@ function initHeroLetters(){
   renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   scene=new THREE.Scene();
-  camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(2.8,-2.15,10.8);camera.lookAt(0,.1,0);
+  camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(2.1,-1.65,7.5);camera.lookAt(0,.05,0);
   scene.add(new THREE.AmbientLight(0xffffff,.9));
   const key=new THREE.DirectionalLight(0xffffff,2.3);key.position.set(-3,5,7);scene.add(key);
   const rimA=new THREE.PointLight(0xa259f5,3.8,18);rimA.position.set(4,2,4);scene.add(rimA);
