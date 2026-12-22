@@ -50,8 +50,81 @@ function init(){
   if(cf)cf.addEventListener("submit",e=>{e.preventDefault();if(!cf.reportValidity())return;const d=values(cf),msg=["CONTACT MESSAGE — ELITE TARGET MEDIA","Name: "+d.name,"Email: "+d.email,"Subject: "+(d.subject||"General enquiry"),"Message: "+d.message].join("\n");const link=document.getElementById("contact-link"),success=document.getElementById("contact-success");if(link)link.href=waLink(msg);if(success)success.classList.remove("hidden");});
  });
  safe(initThree);
+ safe(initSharedWorld);
+ safe(initMarquee);
  safe(initTilt);
 }
+
+function initSharedWorld(){
+ if(document.getElementById("et-world-canvas"))return;
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const canvas=document.createElement("canvas");canvas.id="et-world-canvas";canvas.setAttribute("aria-hidden","true");
+ const fallback=document.createElement("div");fallback.className="et-world-fallback";fallback.setAttribute("aria-hidden","true");
+ document.body.insertBefore(fallback,document.body.firstChild);
+ if(reduced||!window.THREE){return;}
+ document.body.insertBefore(canvas,fallback);
+ let renderer,scene,camera,world,raf=0,active=true,scrollY=0,px=0,py=0,tiltX=0,tiltY=0;
+ try{
+  const small=window.innerWidth<600||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4;
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!small,powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(window.innerWidth,window.innerHeight,false);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(55,window.innerWidth/window.innerHeight,.1,100);camera.position.z=12;
+  scene.add(new THREE.AmbientLight(0xffffff,1.15));
+  const glow=new THREE.PointLight(0xa259f5,2.2,35);glow.position.set(3,4,7);scene.add(glow);
+  world=new THREE.Group();scene.add(world);
+  const mat=(color,opacity=.55)=>new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.32,transparent:true,opacity,emissive:color,emissiveIntensity:.22});
+  const ringMat=mat(0xa259f5,.65),pale=mat(0xd9baff,.48),cubeMat=mat(0x7c43c7,.36),sphereMat=mat(0xb98aff,.35);
+  const ring=new THREE.Group();world.add(ring);
+  [3.1,2.45,1.8].forEach((r,i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,.045+i*.012,8,72),i===1?pale:ringMat);m.rotation.x=.35+i*.35;m.userData.spin=(i%2?-.0018:.0014);ring.add(m);});
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),mat(0xa259f5,.7));ring.add(core);
+  const items=[];const count=small?12:26;
+  for(let i=0;i<count;i++){
+   const kind=i%3;let geo;
+   if(kind===0)geo=new THREE.SphereGeometry(.12+(i%4)*.035,10,8);
+   else if(kind===1)geo=new THREE.TorusGeometry(.16+(i%3)*.04,.025,6,18);
+   else geo=new THREE.BoxGeometry(.2,.2,.2);
+   const mesh=new THREE.Mesh(geo,kind===0?sphereMat:kind===1?pale:cubeMat);
+   const a=i*2.399,rad=4.2+(i%5)*.65;
+   mesh.position.set(Math.cos(a)*rad,Math.sin(a*1.3)*3.5,((i%7)-3)*.65);
+   mesh.userData={a,rad,speed:.00025+(i%4)*.00009,baseY:mesh.position.y,phase:i*.7};
+   world.add(mesh);items.push(mesh);
+  }
+  const points=[];const pCount=small?28:70;
+  for(let i=0;i<pCount;i++){points.push((Math.random()-.5)*18,(Math.random()-.5)*12,(Math.random()-.5)*7);}
+  const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.Float32BufferAttribute(points,3));
+  const particle=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd7baff,size:small?.035:.045,transparent:true,opacity:.55}));world.add(particle);
+  const resize=()=>{const w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};window.addEventListener("resize",resize,{passive:true});
+  window.addEventListener("scroll",()=>{scrollY=window.scrollY||0;},{passive:true});
+  const pointer=e=>{px=(e.clientX/window.innerWidth-.5)*.55;py=(e.clientY/window.innerHeight-.5)*.4;};window.addEventListener("pointermove",pointer,{passive:true});
+  if("DeviceOrientationEvent"in window)window.addEventListener("deviceorientation",e=>{if(e.gamma!=null)tiltY=Math.max(-.25,Math.min(.25,e.gamma/180));if(e.beta!=null)tiltX=Math.max(-.2,Math.min(.2,(e.beta-45)/300));},{passive:true});
+  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;};
+  const draw=()=>{if(!active||document.hidden)return;const t=performance.now();
+   ring.rotation.z+=.0012;ring.rotation.y+=.0006;
+   items.forEach(m=>{m.rotation.x+=m.userData.speed;m.rotation.y+=m.userData.speed*.7;m.position.y=m.userData.baseY+Math.sin(t*.00035+m.userData.phase)*.22;});
+   particle.rotation.y+=.00018;
+   world.rotation.x+=(tiltX+py*.16-world.rotation.x)*.018;
+   world.rotation.y+=(tiltY+px*.2+Math.sin(scrollY*.0005)*.12-world.rotation.y)*.018;
+   world.position.y+=(-scrollY*.00055-world.position.y)*.02;
+   renderer.render(scene,camera);raf=requestAnimationFrame(draw);
+  };
+  const start=()=>{if(!raf&&active&&!document.hidden)raf=requestAnimationFrame(draw);};
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+  const io=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active)start();else stop();},{threshold:0});io.observe(document.body);
+  start();fallback.style.display="none";
+ }catch(err){console.warn("Shared 3D world fallback active",err);if(renderer)renderer.dispose();canvas.remove();fallback.style.display="block";}
+}
+function initMarquee(){
+ if(document.querySelector(".et-marquee"))return;
+ const anchor=document.querySelector("main .hero,main .page-hero,main .website-hero");
+ if(!anchor)return;
+ const bar=document.createElement("div");bar.className="et-marquee";bar.setAttribute("aria-label","Elite Target Media services");
+ const names=["WEBSITE DESIGN","SOCIAL MEDIA ADVERTISING","VIDEO PRODUCTION","BRAND PROMOTION","WEBSITE PROMOTION","MEDIA CAMPAIGNS"];
+ const sequence=names.concat(names);
+ bar.innerHTML='<div class="et-marquee-track">'+sequence.map(n=>'<span>✦ '+n+'</span>').join("")+"</div>";
+ anchor.insertAdjacentElement("afterend",bar);
+}
+
 function initTilt(){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  document.querySelectorAll(".card,.service-card").forEach(card=>{
