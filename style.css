@@ -368,3 +368,7 @@ body>#footer{margin-top:auto}
 .contact-line small,.contact-line b{display:block}
 .contact-line small{font-size:9px;letter-spacing:.06em;color:#999}
 .contact-line b{font-size:12px;font-weight:700}
+
+/* Christmas snowfall overlay: animated, decorative and never blocks interaction. */
+#et-christmas-snow{position:fixed;inset:0;z-index:90;width:100%;height:100%;pointer-events:none;display:block;opacity:.92}
+@media(prefers-reduced-motion:reduce){#et-christmas-snow{display:none!important}}
