@@ -1,7 +1,7 @@
 /* Elite Target Media — resilient interactions and lightweight 3D. */
 (function(){
 "use strict";
-const WHATSAPP_NUMBER="2348062315437";
+const WHATSAPP_NUMBER="2348062315437"; // Replace with your verified international WhatsApp number if it changes.
 const LOGO="assets/elite-target-logo.svg";
 const pages=[["Home","index.html","home"],["Services","services.html","services"],["Website Design","website-design.html","website"],["Portfolio","portfolio.html","portfolio"],["About","about.html","about"],["Contact","contact.html","contact"]];
 const safe=(fn)=>{try{return fn()}catch(err){console.error("Elite Target Media:",err);return null}};
@@ -19,8 +19,8 @@ function init(){
   if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.textContent="☰";toggle.setAttribute("aria-expanded","false")}));}
  });
  safe(()=>{
-  if(!document.querySelector(".whatsapp")){const wa=document.createElement("a");wa.className="whatsapp";wa.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Elite Target Media, I would like to make an enquiry.");wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-label","Chat with Elite Target Media on WhatsApp");wa.textContent="◉";document.body.appendChild(wa);}
-  const top=document.createElement("button");top.className="top";top.textContent="↑";top.setAttribute("aria-label","Back to top");document.body.appendChild(top);window.addEventListener("scroll",()=>top.classList.toggle("show",window.scrollY>450),{passive:true});top.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+  if(!document.querySelector(".whatsapp")){const wa=document.createElement("a");wa.className="whatsapp";wa.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Elite Target Media, I would like to make an enquiry.");wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-label","Chat with Elite Target Media on WhatsApp");wa.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2A12.65 12.65 0 0 0 5.16 22.35L3.5 28.4l6.2-1.63A12.65 12.65 0 1 0 16.02 3.2Zm0 23.05c-2 0-3.86-.53-5.47-1.46l-.39-.23-3.68.97.98-3.59-.25-.4a10.35 10.35 0 1 1 8.81 4.71Zm5.68-7.76c-.31-.16-1.83-.9-2.12-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-.98 1.2-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.48-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.15-.18.2-.31.31-.52.1-.21.05-.39-.03-.55-.08-.15-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53h-.6c-.21 0-.55.08-.83.39-.28.31-1.08 1.05-1.08 2.57s1.1 2.98 1.25 3.19c.15.21 2.17 3.31 5.25 4.64.73.31 1.3.5 1.74.64.73.23 1.39.2 1.91.12.58-.09 1.83-.75 2.09-1.48.26-.73.26-1.36.18-1.49-.08-.13-.28-.21-.59-.36Z"/></svg>';document.body.appendChild(wa);}
+  if(!document.querySelector(".top")){const top=document.createElement("button");top.className="top";top.textContent="↑";top.setAttribute("aria-label","Back to top");document.body.appendChild(top);window.addEventListener("scroll",()=>top.classList.toggle("show",window.scrollY>400),{passive:true});top.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));}
  });
  safe(()=>{
   const reveals=[...document.querySelectorAll(".reveal")];
@@ -55,6 +55,8 @@ function init(){
  safe(initOrbitCarousel);
  safe(initTestimonialLoop);
  safe(initTilt);
+ safe(initCursorGlow);
+ safe(initHeroScroll);
 }
 
 function initSharedWorld(){
@@ -146,6 +148,19 @@ function initTestimonialLoop(){
  const cards=[...document.querySelectorAll("blockquote.card")];if(cards.length<2)return;
  const track=cards[0].parentElement;if(!track||track.dataset.looped)return;
  track.dataset.looped="1";track.classList.add("et-testimonials");cards.forEach(card=>track.appendChild(card.cloneNode(true)));
+}
+
+
+function initCursorGlow(){
+ if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+ const glow=document.createElement("div");glow.className="et-cursor-glow";document.body.appendChild(glow);
+ window.addEventListener("pointermove",e=>{glow.style.left=e.clientX+"px";glow.style.top=e.clientY+"px";},{passive:true});
+}
+function initHeroScroll(){
+ const hero=document.querySelector(".hero"),stage=document.querySelector(".et-hero-stage");if(!hero||!stage)return;
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced)return;
+ let ticking=false;
+ window.addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const r=hero.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));stage.style.transform="translateY("+(p*28)+"px) scale("+(1-p*.16)+")";stage.style.opacity=String(1-p*.65);ticking=false;});},{passive:true});
 }
 
 function initTilt(){
