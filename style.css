@@ -284,7 +284,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 @keyframes etLogoSpin3d{from{transform:rotateX(-7deg) rotateY(0)}to{transform:rotateX(-7deg) rotateY(360deg)}}
 @keyframes etLogoShine{0%,58%{transform:translateX(-150%)}82%,100%{transform:translateX(150%)}}
 .footer-brand .et-3d-logo{margin-right:2px}
-.site-footer{padding-bottom:90px!important}
+.site-footer{padding-bottom:22px!important}
 .footer-bottom{flex-wrap:wrap;gap:12px}
 .whatsapp,.top{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;right:16px!important}
 .whatsapp{bottom:16px!important}
@@ -370,5 +370,5 @@ body>#footer{margin-top:auto}
 .contact-line b{font-size:12px;font-weight:700}
 
 /* Christmas snowfall overlay: animated, decorative and never blocks interaction. */
-#et-christmas-snow{position:fixed;inset:0;z-index:90;width:100%;height:100%;pointer-events:none;display:block;opacity:.92}
+#et-christmas-snow{position:fixed;top:0;left:0;z-index:9999;width:100vw;height:100vh;height:100dvh;pointer-events:none;display:block;opacity:1;contain:strict}
 @media(prefers-reduced-motion:reduce){#et-christmas-snow{display:none!important}}
