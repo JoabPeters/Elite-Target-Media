@@ -153,3 +153,9 @@ body{overflow-x:clip}
 }
 @media(max-width:390px){.et-hero-stage{height:310px}.et-letter{font-size:clamp(165px,48vw,205px)}.cards.three{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.brand img{animation:none}.et-brand-logo-backdrop{filter:none}}
+
+.service-book{display:inline-flex;margin-top:12px;padding:8px 13px;border-radius:22px;background:#4b1f94;color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 15px #4b1f9426}
+.service-card:hover .service-book{background:#a259f5;transform:translateY(-1px)}
+.service-card .service-icon{font-size:34px}
+.et-brand-logo-backdrop{mix-blend-mode:multiply}
+@media(prefers-reduced-motion:reduce){.service-card:hover .service-book{transform:none}}
