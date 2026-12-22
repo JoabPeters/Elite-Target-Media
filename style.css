@@ -322,3 +322,6 @@ body>#footer{margin-top:auto}
  .et-logo-stack{transform:rotateX(-7deg) rotateY(-18deg)!important}
  .site-header{transition:none}
 }
+
+/* Preserve the depth layers against legacy generic logo-image animation rules. */
+.brand .et-logo-layer{transform:translateZ(calc(var(--layer)*1px));animation:none!important}
