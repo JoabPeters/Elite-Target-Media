@@ -8,7 +8,7 @@ const safe=(fn)=>{try{return fn()}catch(err){console.error("Elite Target Media:"
 function init(){
  safe(()=>{
   const head=document.getElementById("header");
-  if(head)head.innerHTML='<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="'+LOGO+'" alt="Elite Target Media logo"><span><b>ELITE TARGET MEDIA</b><small>TARGET. CONVERT. GROW.</small></span></a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links">'+pages.map(p=>'<a href="'+p[1]+'" class="'+(document.body.dataset.page===p[2]?"active":"")+'">'+p[0]+'</a>').join("")+'<a class="nav-cta" href="booking.html">Book a project ↗</a></nav></div></header>';
+  if(head)head.innerHTML='<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="'+LOGO+'" alt="Elite Target Media logo"><span class="et-nav-mark" aria-hidden="true">ET</span><span><b>ELITE TARGET MEDIA</b><small>TARGET. CONVERT. GROW.</small></span></a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav-links">'+pages.map(p=>'<a href="'+p[1]+'" class="'+(document.body.dataset.page===p[2]?"active":"")+'">'+p[0]+'</a>').join("")+'<a class="nav-cta" href="booking.html">Book a project ↗</a></nav></div></header>';
  });
  safe(()=>{
   const foot=document.getElementById("footer");
