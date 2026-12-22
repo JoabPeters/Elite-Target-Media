@@ -17,7 +17,7 @@ function init(){
  });
  safe(()=>{
   document.querySelectorAll(".et-3d-logo").forEach(logo=>{
-   logo.querySelectorAll(".et-logo-layer").forEach(img=>img.addEventListener("error",()=>logo.classList.add("logo-failed"),{once:true}));
+   logo.querySelectorAll(".et-logo-layer").forEach(img=>{img.addEventListener("error",()=>logo.classList.add("logo-failed"),{once:true});if(img.complete&&img.naturalWidth===0)logo.classList.add("logo-failed");});
    let activePointer=null;
    const tilt=e=>{const r=logo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;logo.style.setProperty("--tilt-x",(-y*18)+"deg");logo.style.setProperty("--tilt-y",(x*24)+"deg");};
    logo.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){logo.classList.add("is-interacting");tilt(e);}});
