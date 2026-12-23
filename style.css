@@ -377,3 +377,12 @@ body>#footer{margin-top:auto}
 #et-christmas-snow{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;z-index:9999!important;display:block!important;contain:strict}
 .site-footer{padding-bottom:22px!important}
 @media(max-width:700px){.site-footer{padding-bottom:22px!important}}
+
+/* New website launch announcement */
+.launch-announcement{position:relative;z-index:2;background:linear-gradient(100deg,#1A1A2E 0%,#4B1F94 58%,#6b35b5 100%);color:#fff;padding:13px 0}
+.launch-announcement-inner{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.launch-pill{font-size:9px;font-weight:900;letter-spacing:.14em;background:#A259F5;color:#fff;border:1px solid #ffffff45;border-radius:30px;padding:5px 10px}
+.launch-announcement p{margin:0;font-size:12px;color:#eee8fa}
+.launch-announcement p strong{color:#fff}
+.launch-announcement a{font-size:11px;font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.launch-announcement{padding:12px 0}.launch-announcement-inner{gap:7px}.launch-announcement p{flex-basis:100%;font-size:11px}.launch-announcement a{font-size:10px}}
