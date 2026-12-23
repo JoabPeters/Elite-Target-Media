@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Elite Target Media announces the launch of its new official website: a new digital home for brands ready to target, convert and grow.">
+<meta name="theme-color" content="#4B1F94">
+<title>We're Live! Welcome to the New Elite Target Media Website</title>
+<link rel="canonical" href="https://elitetargetmedia.name.ng/website-launch.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="We're Live! Welcome to the New Elite Target Media Website">
+<meta property="og:description" content="A new digital home for bold ideas. Discover the new Elite Target Media website.">
+<meta property="og:url" content="https://elitetargetmedia.name.ng/website-launch.html">
+<meta property="og:site_name" content="Elite Target Media">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=21">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-page="news">
+<div id="header"></div>
+<main class="launch-article-page">
+<section class="launch-article-hero">
+<div class="wrap">
+<a class="launch-back" href="index.html">← Back to home</a>
+<span class="eyebrow">ANNOUNCEMENT · ELITE TARGET MEDIA</span>
+<h1>We're live! Welcome to our <em>new digital home.</em></h1>
+<p class="launch-article-deck">A fresh online home. A clearer vision. More room to help ambitious brands target, convert and grow.</p>
+<div class="launch-article-meta"><span>By Elite Target Media</span><span>December 23, 2026</span><span>3 min read</span></div>
+</div>
+</section>
+<article class="launch-article wrap">
+<div class="launch-article-cover" role="img" aria-label="Elite Target Media brand launch artwork">
+<div class="launch-cover-orbit" aria-hidden="true"><span>ET</span></div>
+<div class="launch-cover-copy"><small>TARGET. CONVERT. GROW.</small><strong>A NEW DIGITAL<br>HOME IS HERE.</strong><span>elitetargetmedia.name.ng</span></div>
+</div>
+<div class="launch-article-body">
+<p class="launch-lead">Today marks an exciting milestone for Elite Target Media: our official website is now live at <a href="https://elitetargetmedia.name.ng/">elitetargetmedia.name.ng</a>.</p>
+<p>This launch is more than a new web address. It is a new home for our ideas, services, work and conversations with the people and businesses we hope to help. We wanted one clear place where visitors can understand what we do, explore how we work and take the next step with confidence.</p>
+<h2>What you'll find on the website</h2>
+<p>Our website brings the Elite Target Media experience together in one place. You can explore our digital services, learn more about our approach, view selected work and contact us about a project.</p>
+<ul>
+<li><strong>Website design:</strong> responsive digital experiences built to make a strong first impression.</li>
+<li><strong>Digital marketing and advertising:</strong> campaigns designed to reach the right audience.</li>
+<li><strong>Creative media:</strong> visual content and brand communication that help businesses stand out.</li>
+<li><strong>Project enquiries:</strong> a straightforward way to tell us what you are building and how we can help.</li>
+</ul>
+<h2>Our promise remains the same</h2>
+<p>We believe good digital work should have purpose. It should help a business communicate clearly, earn trust and make it easier for the right people to take action. That is the thinking behind our tagline: <strong>Target. Convert. Grow.</strong></p>
+<p>As we continue to build, this website will be the home for updates, useful information and new opportunities to work together. We invite you to explore it, share it with someone who may find it useful and get in touch when you are ready to move your brand forward.</p>
+<div class="launch-article-cta"><span class="eyebrow">YOUR NEXT MOVE STARTS HERE</span><h2>Let's build something that moves your brand.</h2><a class="btn" href="booking.html">Start a project ↗</a><a class="launch-inline-link" href="https://elitetargetmedia.name.ng/">Visit our website ↗</a></div>
+</div>
+<footer class="launch-post-actions" aria-label="Post reactions and sharing">
+<div class="launch-post-action-row">
+<button class="launch-action launch-post-like" type="button" aria-pressed="false"><span aria-hidden="true">♡</span><span class="launch-post-like-label">Like this post</span></button>
+<button class="launch-action launch-post-share" type="button"><span aria-hidden="true">↗</span><span>Share post</span></button>
+</div>
+<p class="launch-post-status" role="status" aria-live="polite">Enjoyed this announcement? Give it a like or share it with someone.</p>
+<p class="launch-post-note">Likes are saved on this device. Sharing opens your device's available share options.</p>
+</footer>
+</article>
+</main>
+<div id="footer"></div>
+<script src="script.js?v=21"></script>
+<script>
+(function(){
+ const box=document.querySelector(".launch-post-actions");if(!box)return;
+ const like=box.querySelector(".launch-post-like"),label=box.querySelector(".launch-post-like-label"),share=box.querySelector(".launch-post-share"),status=box.querySelector(".launch-post-status"),key="etm-website-launch-post-liked-v1";
+ let liked=false;try{liked=localStorage.getItem(key)==="1"}catch(e){}
+ function paint(){like.setAttribute("aria-pressed",String(liked));like.classList.toggle("is-liked",liked);like.querySelector("span").textContent=liked?"♥":"♡";label.textContent=liked?"Liked":"Like this post"}
+ paint();
+ like.addEventListener("click",function(){liked=!liked;try{liked?localStorage.setItem(key,"1"):localStorage.removeItem(key)}catch(e){}paint();status.textContent=liked?"Thanks for liking our launch announcement!":"Your like has been removed on this device."});
+ share.addEventListener("click",async function(){const data={title:"We're Live! — Elite Target Media",text:"Elite Target Media has launched its new official website. Target. Convert. Grow.",url:"https://elitetargetmedia.name.ng/website-launch.html"};try{if(navigator.share){await navigator.share(data);status.textContent="Thanks for sharing our launch post!"}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(data.text+" "+data.url);status.textContent="Post link copied. Share it with your friends!"}else{window.prompt("Copy this post link to share:",data.url)}}catch(e){if(e.name!=="AbortError")status.textContent="Sharing isn't available here. You can copy the post address from your browser."}});
+})();
+</script>
+</body>
+</html>
