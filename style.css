@@ -386,3 +386,12 @@ body>#footer{margin-top:auto}
 .launch-announcement p strong{color:#fff}
 .launch-announcement a{font-size:11px;font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){.launch-announcement{padding:12px 0}.launch-announcement-inner{gap:7px}.launch-announcement p{flex-basis:100%;font-size:11px}.launch-announcement a{font-size:10px}}
+
+/* Launch announcement social actions */
+.launch-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.launch-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:6px 12px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff14;color:#fff;font:700 10px Inter,Arial,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.launch-action:hover{background:#ffffff2b;transform:translateY(-1px)}
+.launch-like.is-liked{background:#ffffff;color:#4B1F94;border-color:#fff}
+.launch-like.is-liked span:first-child{color:#e04478}
+.launch-action-status{flex-basis:100%;font-size:9px;color:#eee5ff;text-align:center;min-height:0}
+@media(max-width:600px){.launch-actions{gap:6px}.launch-action{min-height:30px;padding:5px 10px}.launch-action-status{font-size:9px}}
