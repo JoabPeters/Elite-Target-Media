@@ -4,7 +4,7 @@
 const WHATSAPP_NUMBER="2348062315437"; // Replace with your verified international WhatsApp number if it changes.
 const LOGO="assets/logo-mark.png";
 const STATS = { projects: 500, clients: 250, years: 10 }; // Replace these with real numbers.
-const pages=[["Home","index.html","home"],["Services","services.html","services"],["Website Design","website-design.html","website"],["Portfolio","portfolio.html","portfolio"],["News","website-launch.html","news"],["About","about.html","about"],["Contact","contact.html","contact"]];
+const pages=[["Home","index.html","home"],["Services","services.html","services"],["Website Design","website-design.html","website"],["Portfolio","portfolio.html","portfolio"],["News","website-launch.html","news"],["About","about.html","about"],["Contact","contact.html","contact"],["Updates","website-launch.html","news"]];
 const safe=(fn)=>{try{return fn()}catch(err){console.error("Elite Target Media:",err);return null}};
 function init(){
  safe(()=>{
