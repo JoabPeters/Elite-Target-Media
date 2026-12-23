@@ -244,5 +244,24 @@ function initHeroLetters(){
   document.addEventListener("visibilitychange",()=>document.hidden?stop():start());start();if(fallback)fallback.style.display="none";
  }catch(err){console.warn("ET hero fallback active",err);if(renderer)renderer.dispose();canvas.style.display="none";if(fallback)fallback.style.display="flex";}
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>safe(init),{once:true});else safe(init);
+
+function initLaunchPostActions(){
+ const post=document.querySelector(".launch-announcement");
+ if(!post||post.dataset.actionsReady)return;
+ post.dataset.actionsReady="1";
+ const like=post.querySelector(".launch-like"),label=post.querySelector(".launch-like-label"),status=post.querySelector(".launch-action-status"),share=post.querySelector(".launch-share");
+ const key="etm-launch-liked-v1";
+ let liked=false;
+ try{liked=localStorage.getItem(key)==="1";}catch(_){}
+ const paint=()=>{like.setAttribute("aria-pressed",String(liked));like.classList.toggle("is-liked",liked);label.textContent=liked?"Liked":"Like";like.querySelector("span").textContent=liked?"♥":"♡";};
+ paint();
+ like.addEventListener("click",()=>{liked=!liked;try{if(liked)localStorage.setItem(key,"1");else localStorage.removeItem(key);}catch(_){}paint();status.textContent=liked?"You liked this announcement on this device.":"Like removed.";});
+ share.addEventListener("click",async()=>{
+  const data={title:"Elite Target Media is live!",text:"A new digital home for bold ideas. Explore the new Elite Target Media website.",url:"https://elitetargetmedia.name.ng/"};
+  try{if(navigator.share){await navigator.share(data);status.textContent="Thanks for sharing!";}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(data.text+" "+data.url);status.textContent="Website link copied. Share it with your friends!";}else{window.prompt("Copy this website link to share:",data.url);status.textContent="Share the website with your friends!";}}
+  catch(err){if(err&&err.name!=="AbortError")status.textContent="Sharing wasn't available. Please copy the website address."; }
+ });
+}
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{safe(init);safe(initLaunchPostActions);},{once:true});else{safe(init);safe(initLaunchPostActions);}
 })();
